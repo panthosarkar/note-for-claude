@@ -1,0 +1,9 @@
+{
+  "name": "note",
+  "version": "0.1.0",
+  "description": "Turns any topic into easy-English PDF study notes with memory tricks, graphs and images.",
+  "author": {
+    "name": "Note"
+  },
+  "keywords": ["notes", "study", "pdf", "memory-tricks"]
+}
