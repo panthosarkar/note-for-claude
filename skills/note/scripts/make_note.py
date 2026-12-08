@@ -83,11 +83,9 @@ def trick_box(text):
     return t
 
 
-def images_for(note, slot):
+def image_blocks(imgs):
     out = []
-    for img in note.get("images", []):
-        if img.get("after", "classification") != slot:
-            continue
+    for img in imgs:
         path = img["path"]
         if not os.path.exists(path):
             raise FileNotFoundError(f"image not found: {path}")
@@ -104,6 +102,11 @@ def images_for(note, slot):
         out.append(KeepTogether(block))
         out.append(Spacer(1, 6))
     return out
+
+
+def images_for(note, slot):
+    return image_blocks([i for i in note.get("images", [])
+                         if i.get("after", "classification") == slot])
 
 
 ANGLE = "\u27a4"   # level 1: angle arrow
@@ -133,6 +136,7 @@ def render_type(t, level, index):
     if t.get("trick"):
         block.append(Paragraph("<b>Trick:</b> " + e(t["trick"]), note_style(S["trick"])))
     out = [KeepTogether(block)]
+    out += image_blocks(t.get("images", []))  # diagram right under the point it explains
     for i, sub in enumerate(t.get("subtypes", []), 1):
         out += render_type(sub, level + 1, i)
     return out

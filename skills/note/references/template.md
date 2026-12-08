@@ -61,6 +61,7 @@ Fields:
 - `images`: optional list. `after` is `"intro"`, `"classification"`, or `"key_points"`. Default `"classification"`.
 - `key_points`: list of short lines.
 - Any type may have `points` (list), `trick` (text) and `subtypes` (list of types with the same fields), all optional. `subtypes` can nest as deep as needed. Level 1 shows ➤, level 2 shows →, level 3 and deeper show numbers.
+- Any type may also have `images` (list of `{"path": "...", "caption": "..."}`). The diagram prints right under that type's points, before its subtypes. Use this for a diagram or worked-example figure that explains that exact point. Use the top-level `images` only for overview figures.
 - Add `"simple"` (text) to a type or to the top level for an "In simple words" line.
 
 ## Writing rules
