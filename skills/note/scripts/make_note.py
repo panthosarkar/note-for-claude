@@ -4,7 +4,6 @@
 Usage: make_note.py note.json output.pdf
 See references/template.md for the JSON format.
 """
-import utils.clients
 import utils.http_session
 import utils.transport
 import utils.session
